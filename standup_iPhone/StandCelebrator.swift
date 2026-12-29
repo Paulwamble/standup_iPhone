@@ -3,7 +3,7 @@
 //  standup_iPhone
 //
 //  After a stand-up reminder, watches the Health app for steps or stand time and,
-//  once you've actually stood up, sends an "Excellent Stand!" notification.
+//  once you've actually stood up, restarts the countdown and sends an "Excellent Stand!" notification.
 //
 
 import Foundation
@@ -49,6 +49,7 @@ enum StandCelebrator {
             for type in types {
                 let query = HKObserverQuery(sampleType: type, predicate: nil) { @Sendable _, completion, _ in
                     Task { @MainActor in
+                        await Scheduler.update()
                         await check()
                         completion()
                     }
